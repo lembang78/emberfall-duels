@@ -161,8 +161,9 @@ kbd { background: #123; border: 1px solid #c9a24b; border-bottom-width: 3px; bor
   text-shadow: 0 2px 8px #000; animation: float-up 1.1s ease forwards; }
 .floater.dmg { color: #ff5d73; } .floater.heal { color: #7ed957; } .floater.info { color: #ffd75e; }
 @keyframes float-up { to { transform: translate(-50%,-190%); opacity: 0; } }
-@media (max-height: 820px) {
-  .card { width: 108px; height: 150px; } .card .art { height: 56px; font-size: 38px; }
-  .board { min-height: 150px; } #hand { min-height: 164px; }
-  .portrait { width: 58px; height: 58px; line-height: 58px; font-size: 32px; }
+@media (max-height: 760px) {
+  .card { width: 104px; height: 146px; } .card .art { height: 38px; font-size: 32px; }
+  .card .text { display: none; }
+  .board { min-height: 146px; } #hand { min-height: 160px; }
+  .portrait { width: 52px; height: 52px; line-height: 52px; font-size: 28px; }
 }

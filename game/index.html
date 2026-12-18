@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels — a card duel against the Hollow Regent</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="embers" aria-hidden="true"></canvas>
+
+  <!-- Title screen -->
+  <section id="title-screen" class="screen">
+    <div class="title-sigil" aria-hidden="true"><span class="sig-ember">◆</span><span class="sig-tide">●</span><span class="sig-thorn">▲</span><span class="sig-star">✦</span></div>
+    <h1>EMBERFALL<br><span>DUELS</span></h1>
+    <p class="tagline">The Hollow Regent holds the Ember Court. Take it back, one card at a time.</p>
+    <div class="title-cards" aria-hidden="true">
+      <div class="mini-card suit-ember"><b>7</b><i>◆</i><em>Cinder Whelp</em><s>3 ⚔ · 2 ♥</s></div>
+      <div class="mini-card suit-tide"><b>5</b><i>●</i><em>Tide Oracle</em><s>2 ⚔ · 5 ♥</s></div>
+      <div class="mini-card suit-thorn"><b>6</b><i>▲</i><em>Thornback</em><s>4 ⚔ · 6 ♥</s></div>
+      <div class="mini-card suit-star"><b>9</b><i>✦</i><em>Starfall</em><s>spell · 5 dmg</s></div>
+    </div>
+    <button id="start-btn" class="big-btn">⚔&nbsp; Begin the Duel</button>
+    <button id="how-btn" class="ghost-btn">How to play</button>
+    <div id="how-panel" hidden>
+      <p><b>Goal:</b> bring the Hollow Regent from 30 ♥ to 0 before your own life runs out.</p>
+      <p><b>Energy:</b> you gain one crystal each turn (max 10) and they refill. Cards cost crystals — the number in the top-left gem.</p>
+      <p><b>Play:</b> click a card in your hand (or press <kbd>1</kbd>–<kbd>7</kbd>), then click a target if it needs one. Creatures wait a turn unless they have <b>Rush</b>. <b>Guard</b> creatures must be attacked first.</p>
+      <p><b>Attack:</b> click one of your ready creatures, then an enemy creature or the Regent. <kbd>Space</kbd> ends your turn, <kbd>Esc</kbd> cancels.</p>
+      <p><b>Sigils:</b> ◆ Ember burns · ● Tide draws &amp; heals · ▲ Thorn guards · ✦ Star strikes.</p>
+    </div>
+    <p class="title-foot">Keyboard + mouse · plays fully offline · an original card game</p>
+  </section>
+
+  <!-- Duel table -->
+  <section id="table-screen" class="screen" hidden>
+    <header id="hud">
+      <div class="hero foe" id="foe-hero">
+        <div class="portrait foe-portrait" aria-hidden="true">♛</div>
+        <div class="hero-meta">
+          <div class="hero-name">The Hollow Regent</div>
+          <div class="life-bar"><div id="foe-life-fill"></div><span id="foe-life">30 ♥</span></div>
+          <div class="hero-sub"><span id="foe-energy"></span><span id="foe-deck"></span></div>
+        </div>
+      </div>
+      <div id="turn-banner">
+        <div id="turn-label">Your turn</div>
+        <div id="round-label">Round 1</div>
+        <div id="score-label">Score 0</div>
+      </div>
+      <div class="hero you" id="you-hero">
+        <div class="hero-meta right">
+          <div class="hero-name">You, the Ember Knight</div>
+          <div class="life-bar"><div id="you-life-fill"></div><span id="you-life">30 ♥</span></div>
+          <div class="hero-sub"><span id="you-deck"></span><span id="you-energy"></span></div>
+        </div>
+        <div class="portrait you-portrait" aria-hidden="true">♞</div>
+      </div>
+    </header>
+
+    <div id="foe-hand" aria-label="Opponent hand"></div>
+    <div id="foe-board" class="board" aria-label="Opponent battlefield"></div>
+    <div id="midline"><span id="message" role="status" aria-live="polite">Your move, Knight.</span></div>
+    <div id="you-board" class="board" aria-label="Your battlefield"></div>
+
+    <footer id="hand-row">
+      <div id="energy-orbs" aria-label="Your energy"></div>
+      <div id="hand" aria-label="Your hand"></div>
+      <div id="controls">
+        <button id="end-turn-btn" class="big-btn small">End Turn ⏎</button>
+        <button id="mute-btn" class="ghost-btn small" aria-label="Toggle sound">♪ Sound on</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Win / loss screen -->
+  <section id="end-screen" class="screen" hidden>
+    <div id="end-sigil" aria-hidden="true">✦</div>
+    <h1 id="end-title">VICTORY</h1>
+    <p id="end-text"></p>
+    <div id="end-stats"></div>
+    <button id="again-btn" class="big-btn">↻&nbsp; Duel Again</button>
+    <button id="menu-btn" class="ghost-btn">Back to title</button>
+  </section>
+
+  <div id="floaters" aria-hidden="true"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
